@@ -1,0 +1,1 @@
+# Serializers not used - direct JSON processing in views

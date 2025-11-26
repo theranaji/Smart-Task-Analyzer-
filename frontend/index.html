@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Task Analyzer</h1>
+            <p>Intelligently prioritize your tasks based on multiple factors</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Add Tasks</h2>
+                
+                <div class="strategy-selector">
+                    <label for="strategy">Sorting Strategy:</label>
+                    <select id="strategy">
+                        <option value="smart_balance">Smart Balance</option>
+                        <option value="fastest_wins">Fastest Wins</option>
+                        <option value="high_impact">High Impact</option>
+                        <option value="deadline_driven">Deadline Driven</option>
+                    </select>
+                </div>
+
+                <div class="input-methods">
+                    <div class="form-input">
+                        <h3>Add Individual Task</h3>
+                        <form id="task-form">
+                            <input type="text" id="title" placeholder="Task Title" required>
+                            <input type="date" id="due_date" required>
+                            <input type="number" id="estimated_hours" placeholder="Estimated Hours" step="0.5" min="0.5" required>
+                            <input type="number" id="importance" placeholder="Importance (1-10)" min="1" max="10" required>
+                            <button type="submit">Add Task</button>
+                        </form>
+                    </div>
+
+                    <div class="bulk-input">
+                        <h3>Bulk Input (JSON)</h3>
+                        <textarea id="json-input" placeholder='[{"title": "Fix login bug", "due_date": "2025-11-30", "estimated_hours": 3, "importance": 8, "dependencies": []}]'></textarea>
+                        <button id="load-json">Load JSON Tasks</button>
+                    </div>
+                </div>
+
+                <div class="current-tasks">
+                    <h3>Current Tasks</h3>
+                    <div id="task-list"></div>
+                    <button id="analyze-btn" disabled>Analyze Tasks</button>
+                </div>
+            </section>
+
+            <section class="output-section">
+                <h2>Analysis Results</h2>
+                <div id="loading" class="hidden">Analyzing tasks...</div>
+                <div id="error" class="hidden error"></div>
+                <div id="results"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
